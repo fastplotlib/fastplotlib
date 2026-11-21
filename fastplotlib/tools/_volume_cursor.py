@@ -189,7 +189,8 @@ class VolumeCursor:
 
         The slices share the volume's data buffer and follow its ``vmin``, ``vmax`` and ``cmap``. The volume
         stops writing depth so the slices inside it stay visible. Deleting the volume from its subplot also
-        removes it from the cursor.
+        removes it from the cursor. Setting ``volume.data`` to an array of a different shape gives the volume a
+        new buffer that the slices do not follow, remove and add the volume again after doing so.
 
         Parameters
         ----------
