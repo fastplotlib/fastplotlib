@@ -40,9 +40,9 @@ cursor.add_volume(volume_graphic)
 @cursor.add_event_handler
 def update_slices(position):
     x, y, z = (int(np.clip(round(v), 0, n - 1)) for v, n in zip(position, (n_x, n_y, n_z)))
-    image_xy.data = volume[z]
-    image_yz.data = volume[:, :, x].T
-    image_xz.data = volume[:, y, :]
+    image_xy.data[:] = volume[z]
+    image_yz.data[:] = volume[:, :, x].T
+    image_xz.data[:] = volume[:, y, :]
 
 
 figure.show()
