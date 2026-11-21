@@ -116,3 +116,13 @@ def test_deleting_the_volume_removes_it_from_the_cursor():
     assert len(fig[0, 2].graphics) == 0
     assert len(fig[0, 2].scene.children) == n_scene_children - 3
     cursor.position = (1, 2, 3)
+
+
+def test_volume_stops_writing_depth_after_a_mode_change():
+    fig, volume = make_figure()
+    cursor = fpl.VolumeCursor()
+    cursor.add_volume(volume)
+
+    volume.mode = "iso"
+
+    assert not any(tile.material.depth_write for tile in volume.world_object.children)

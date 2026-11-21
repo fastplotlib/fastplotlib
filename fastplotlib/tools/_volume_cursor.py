@@ -231,14 +231,16 @@ class VolumeCursor:
             outlines[axis] = outline
 
         handler = partial(self._volume_event, volume)
-        volume.add_event_handler(handler, "vmin", "vmax", "cmap", "deleted")
+        volume.add_event_handler(handler, "vmin", "vmax", "cmap", "mode", "deleted")
 
         self._volumes[volume] = (slices, outlines, handler)
         self._update()
 
     def remove_volume(self, volume: ImageVolumeGraphic):
         """remove a volume and delete its slices"""
-        volume.remove_event_handler(self._volumes[volume][2], "vmin", "vmax", "cmap", "deleted")
+        volume.remove_event_handler(
+            self._volumes[volume][2], "vmin", "vmax", "cmap", "mode", "deleted"
+        )
         self._delete_slices(volume)
 
     def _delete_slices(self, volume: ImageVolumeGraphic):
@@ -323,6 +325,12 @@ class VolumeCursor:
 
         for graphic in self._volumes[volume][0].values():
             setattr(graphic, ev.type, ev.info["value"])
+        if ev.type == "mode":
+            # a new render mode replaces the volume's material, which writes depth again
+            for tile in volume.world_object.children:
+                tile.material.depth_write = False
+            return
+
 
     def _pointer_event(self, subplot: Subplot, ev: pygfx.PointerEvent):
         if not self._enabled or ev.button != 1:
