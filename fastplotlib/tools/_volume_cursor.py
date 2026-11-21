@@ -1,5 +1,5 @@
 from functools import partial
-from typing import Callable, Literal, Sequence
+from typing import Callable, Sequence
 
 import numpy as np
 import pygfx
@@ -17,7 +17,7 @@ class VolumeCursor:
     def __init__(
         self,
         position: Sequence[float] = (0.0, 0.0, 0.0),
-        colors: dict[str, str | Sequence[float] | pygfx.Color] = None,
+        colors: dict[str, str | Sequence[float] | pygfx.Color] | None = None,
         thickness: float = 1.5,
         alpha: float = 0.8,
         click_slop: float = 4.0,
@@ -182,6 +182,7 @@ class VolumeCursor:
         _axes, lines, handler = self._subplots.pop(subplot)
         subplot.scene.remove(lines)
         subplot.renderer.remove_event_handler(handler, "pointer_down", "pointer_up")
+        self._press.pop(subplot, None)
 
     def add_volume(self, volume: ImageVolumeGraphic):
         """
@@ -324,14 +325,14 @@ class VolumeCursor:
             self._delete_slices(volume)
             return
 
-        for graphic in self._volumes[volume][0].values():
-            setattr(graphic, ev.type, ev.info["value"])
         if ev.type == "mode":
             # a new render mode replaces the volume's material, which writes depth again
             for tile in volume.world_object.children:
                 tile.material.depth_write = False
             return
 
+        for graphic in self._volumes[volume][0].values():
+            setattr(graphic, ev.type, ev.info["value"])
 
     def _pointer_event(self, subplot: Subplot, ev: pygfx.PointerEvent):
         if not self._enabled or ev.button != 1:
