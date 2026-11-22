@@ -7,6 +7,7 @@ import pygfx
 from ..graphics import ImageVolumeGraphic
 from ..layouts import Subplot
 from ..utils import RenderQueue
+from ..utils.types import ColorLike
 
 AXES = ("x", "y", "z")
 NORMALS = {"x": (1, 0, 0), "y": (0, 1, 0), "z": (0, 0, 1)}
@@ -17,7 +18,7 @@ class VolumeCursor:
     def __init__(
         self,
         position: Sequence[float] = (0.0, 0.0, 0.0),
-        colors: dict[str, str | Sequence[float] | pygfx.Color] | None = None,
+        colors: dict[str, ColorLike] | None = None,
         thickness: float = 1.5,
         alpha: float = 0.8,
         click_slop: float = 4.0,
