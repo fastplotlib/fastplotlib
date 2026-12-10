@@ -94,7 +94,7 @@ class PlotArea(GraphicMethodsMixin):
             name this plot area
 
         background_color: tuple[str | pygfx.Color, ...], default ["black"]
-            background color, upto 4 colors, one for each corner
+            background color, up to 4 colors, one for each corner
 
         """
 

@@ -63,7 +63,7 @@ class Subplot(PlotArea):
             name of the subplot, will appear as ``TextGraphic`` above the subplot
 
         background_color: tuple[str | pygfx.Color, ...], default ["black"]
-            background color, upto 4 colors, one for each corner
+            background color, up to 4 colors, one for each corner
 
         frame_kwargs: dict | None, default None
             options for the Subplot Frame. May contain any of the keys ``"spacing"``,

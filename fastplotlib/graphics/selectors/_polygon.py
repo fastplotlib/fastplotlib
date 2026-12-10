@@ -491,7 +491,7 @@ class PolygonSelector(BaseSelector):
             if distances[snap_index] > snap_radius:
                 snap_index = None
 
-        if snap_index == index:  # just in case, dont snap to moving point
+        if snap_index == index:  # just in case, don't snap to moving point
             snap_index = None
         if len(self.selection) < 4:
             snap_index = None
