@@ -316,7 +316,7 @@ class GlobalConfig:
                 method_config = getattr(type(instance).config, method_name)
 
                 # create a binding
-                # binding.argumetns is a dictionary mapping ONLY user-provided arguments with their values
+                # binding.arguments is a dictionary mapping ONLY user-provided arguments with their values
                 # no default arguments and their values are in a binding, this is the key to what
                 # makes it possible to fill them with the config values!
                 try:

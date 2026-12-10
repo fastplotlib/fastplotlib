@@ -53,7 +53,7 @@ def graphic_signature(cls: type) -> str:
 
     own = ast.parse(textwrap.dedent(inspect.getsource(cls.__init__))).body[0].args
     # the collection's own arguments after `data`, e.g. `name`/`metadata` or `separation`; skip any
-    # the child already takes, e.g. PositionsCollection re-declares `cmap`
+    # the child already takes, e.g. PositionsCollection redeclares `cmap`
     own_extra = own.args[2:]
     for a, default in zip(own_extra, own.defaults[len(own.defaults) - len(own_extra):]):
         if a.arg in child_args:

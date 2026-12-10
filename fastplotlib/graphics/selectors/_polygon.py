@@ -316,7 +316,7 @@ class PolygonSelector(BaseSelector):
         Returns
         -------
         Union[np.ndarray, List[np.ndarray]]
-            data indicies of the selection
+            data indices of the selection
             | array of (x, y) indices if the graphic is an image
             | list of indices along the x-dimension for each line if graphic is a line collection
             | array of indices along the x-dimension if graphic is a line
@@ -491,7 +491,7 @@ class PolygonSelector(BaseSelector):
             if distances[snap_index] > snap_radius:
                 snap_index = None
 
-        if snap_index == index:  # just in case, dont snap to moving point
+        if snap_index == index:  # just in case, don't snap to moving point
             snap_index = None
         if len(self.selection) < 4:
             snap_index = None

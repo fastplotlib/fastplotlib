@@ -164,7 +164,7 @@ class ReferenceIndices:
 
         Stores the current index for each named slider dimension in reference-space
         units (ex: seconds, depth in µm, Hz). Whenever an index is updated, every
-        ``NDGraphic`` in the manged ``NDWidgets`` are requested to render data at
+        ``NDGraphic`` in the managed ``NDWidgets`` are requested to render data at
         the new indices.
 
         Each key in ``ref_ranges`` defines a slider dimension. When adding an

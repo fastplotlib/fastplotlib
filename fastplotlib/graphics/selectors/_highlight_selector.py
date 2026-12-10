@@ -574,7 +574,7 @@ class ImageHighlightSelector(HighlightSelector):
 
         # 65535 is the highest number that uint16 can represent.
         # We make a LUT of this (65535 - 1) since the highlight mask Texture is uint16
-        # and 0 is uesd to indicate the placeholder locations for "selection_options"
+        # and 0 is used to indicate the placeholder locations for "selection_options"
         self._lut_buffer = pygfx.Buffer(np.zeros((65534, 4), dtype=np.float32))
         self._mask_texture: pygfx.Texture | None = None
 

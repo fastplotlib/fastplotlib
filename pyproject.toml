@@ -90,3 +90,13 @@ build-backend = "flit_core.buildapi"
 #     "B019",   # Use of `functools.lru_cache` or `functools.cache` on methods can lead to memory leaks
 #     "RUF012", # Mutable class attributes should be annotated with `typing.ClassVar`"
 # ]
+
+[tool.codespell]
+# Ref: https://github.com/codespell-project/codespell#using-a-config-file
+# *.pyi stubs below are auto-generated (scripts/generate_graphics_stubs.py) from checked docstrings
+skip = '.git,.git-meta,.gitignore,.gitattributes,.*cache,.venv,.tox,.eggs,*.egg-info,__pycache__,*.svg,*.css,*.pdf,*.min.*,.npm,*/build/*,_collections.pyi,_graphic_methods_mixin.pyi'
+check-hidden = true
+ignore-regex = '^\s*"image/\S+": ".*'
+# nd: n-dimensional (e.g. NDWidget, "nd array"); visibles: collection feature/kwarg name;
+# lod: level of detail; recuse: legitimate word in CODE_OF_CONDUCT.md
+ignore-words-list = 'nd,visibles,lod,recuse'

@@ -482,7 +482,7 @@ class NDImage(NDGraphic):
             kwargs["colorrange"] = self._colorrange
         else:
             # determine if we need a 2d image or 3d volume
-            # remove RGB spatial dim, ex: if we have an RGBA image of shape [512, 512, 4] we want to interpet this as
+            # remove RGB spatial dim, ex: if we have an RGBA image of shape [512, 512, 4] we want to interpret this as
             # 2D for images
             # [30, 512, 512, 4] with an rgb dim is an RGBA volume which is also supported
             match len(self.slicer.display_dims) - int(bool(self.slicer.rgb_dim)):

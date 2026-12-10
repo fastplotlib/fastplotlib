@@ -94,7 +94,7 @@ class PlotArea(GraphicMethodsMixin):
             name this plot area
 
         background_color: tuple[str | pygfx.Color, ...], default ["black"]
-            background color, upto 4 colors, one for each corner
+            background color, up to 4 colors, one for each corner
 
         """
 
@@ -834,7 +834,7 @@ class PlotArea(GraphicMethodsMixin):
         self.center_scene()
 
         if maintain_aspect is None:  # if not provided keep current setting
-            # use the same maintain apsect for all other cameras that this controller manages
+            # use the same maintain aspect for all other cameras that this controller manages
             # I think this make sense for most use cases, even when the other controllers are
             # only managing one or 2 axes
             maintain_aspect = self.camera.maintain_aspect

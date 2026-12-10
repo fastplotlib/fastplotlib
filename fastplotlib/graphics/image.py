@@ -454,7 +454,7 @@ class ImageGraphic(ImageBase):
             * "srgb": the data represents intensity, rgb, or rgba pixels in the sRGB space.
               sRGB is a standard color space designed for consistent representation of colors
               across devices like monitors. Most images store colors in this space.
-              The shader convers sRGB colors to physical in the shader before doing color computations.
+              The shader converts sRGB colors to physical in the shader before doing color computations.
 
             * "tex-srgb": the underlying texture will be of an sRGB format. This means the data
               is automatically converted to sRGB when it is sampled. This results in better glTF
@@ -466,7 +466,7 @@ class ImageGraphic(ImageBase):
               calculations can be applied. Shader code that interprets the data as color will use it as-is.
 
         cpu_buffer: bool, default True
-            If ``True``, maintains a buffer of system RAM that is sychronized with a corresponding storage buffer
+            If ``True``, maintains a buffer of system RAM that is synchronized with a corresponding storage buffer
             on the GPU.
             If ``False``, setting the graphic data will send the new data directly to the GPU, we also
             call this "bufferless". This is much faster but lacks the following features:
@@ -751,7 +751,7 @@ class ImageYUVGraphic(ImageBase):
             https://ffmpeg.org/doxygen/7.0/pixfmt_8h_source.html#l00609
 
         cpu_buffer: bool, default True
-            If ``True``, maintains a buffer of system RAM that is sychronized with a corresponding storage buffer
+            If ``True``, maintains a buffer of system RAM that is synchronized with a corresponding storage buffer
             on the GPU.
             If ``False``, setting the graphic data will send the new data directly to the GPU, we also
             call this "bufferless". This is much faster but lacks the following features:
