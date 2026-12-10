@@ -40,7 +40,7 @@ def triangulate(positions, method="earcut"):
 
 
 def _triangulate_naive(positions, forbidden_edges=None):
-    """This tesselation algorithm simply creates edges from one vertex to all the others."""
+    """This tessellation algorithm simply creates edges from one vertex to all the others."""
 
     nverts = len(positions)
     nfaces = nverts - 2
@@ -57,7 +57,7 @@ def _triangulate_naive(positions, forbidden_edges=None):
             break
     else:
         # In real meshes this cannot happen, but it can from the POV of this function's API
-        raise RuntimeError("Cannot tesselate.")
+        raise RuntimeError("Cannot tessellate.")
 
     # Collect the faces
     faces = []

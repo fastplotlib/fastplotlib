@@ -540,7 +540,7 @@ Pointer events
 * **pointer_move**: emitted when the user moves a pointer.
   This event is throttled.
 
-* **click**: emmitted when a mouse button is clicked.
+* **click**: emitted when a mouse button is clicked.
 
 * **double_click**: emitted on a double-click.
   This event looks like a pointer event, but without the touches.

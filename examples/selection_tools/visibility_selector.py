@@ -169,7 +169,7 @@ def image_clicked(session, ev):
 #     # target graphic, you can also add more target graphics later
 #     # as long as they are in the same "selection space", ex: each movie for single-session
 #     # each selector manages ONE buffer, so the same pixels will be highlighted on all graphics
-#     # targetted by a selector.
+#     # targeted by a selector.
 #     image_selector.add_graphic(ndi.graphic)
 #     # when image is double clicked, calls the handler
 #     ndi.graphic.add_event_handler(partial(image_clicked, session_index), "double_click")

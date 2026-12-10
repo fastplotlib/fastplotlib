@@ -242,7 +242,7 @@ class TextBox:
         # need to flip due to inverted y
         x, y = pos[0], pos[1]
 
-        # put the tooltip slightly to the top right of the cursor positoin
+        # put the tooltip slightly to the top right of the cursor position
         x += 8
         y -= 8
 

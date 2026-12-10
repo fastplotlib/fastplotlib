@@ -19,7 +19,7 @@ import numpy as np
 import fastplotlib as fpl
 
 
-# helper function to make a cirlce
+# helper function to make a circle
 def make_circle(center, radius: float, n_points: int) -> np.ndarray:
     theta = np.linspace(0, 2 * np.pi, n_points)
     xs = radius * np.cos(theta)

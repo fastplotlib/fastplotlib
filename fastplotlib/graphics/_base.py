@@ -125,7 +125,7 @@ class Graphic:
             Modes for method “opaque” (overwrites the value in the output texture):
 
                 * “solid”: alpha is ignored.
-                * “solid_premul”: the alpha is multipled with the color (making it darker).
+                * “solid_premul”: the alpha is multiplied with the color (making it darker).
 
             Modes for method “blended” (per-fragment blending, a.k.a. compositing):
 
@@ -331,7 +331,7 @@ class Graphic:
     def _add_group_graphic_map(self, wo: pygfx.Group):
         # add the children of the group to the WorldObject -> Graphic map
         # used by images since they create new WorldObject ImageTiles when a different buffer size is required
-        # also used by GraphicCollections inititally, but not used for reseting like images
+        # also used by GraphicCollections initially, but not used for resetting like images
         for child in wo.children:
             if isinstance(child, (pygfx.Image, pygfx.Volume, pygfx.Points, pygfx.Line)):
                 # unique 32 bit integer id for each world object
