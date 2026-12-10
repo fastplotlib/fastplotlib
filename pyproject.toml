@@ -93,7 +93,9 @@ build-backend = "flit_core.buildapi"
 
 [tool.codespell]
 # Ref: https://github.com/codespell-project/codespell#using-a-config-file
-skip = '.git,.gitignore,.gitattributes,*.svg,*.css'
+skip = '.git,.git-meta,.gitignore,.gitattributes,.*cache,.venv,.tox,.eggs,*.egg-info,__pycache__,*.svg,*.css,*.pdf,*.min.*,.npm,*/build/*'
 check-hidden = true
 ignore-regex = '^\s*"image/\S+": ".*'
-# ignore-words-list = ''
+# nd: n-dimensional (e.g. NDWidget, "nd array"); visibles: collection feature/kwarg name;
+# lod: level of detail; recuse: legitimate word in CODE_OF_CONDUCT.md
+ignore-words-list = 'nd,visibles,lod,recuse'
