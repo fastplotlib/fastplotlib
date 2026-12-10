@@ -93,7 +93,8 @@ build-backend = "flit_core.buildapi"
 
 [tool.codespell]
 # Ref: https://github.com/codespell-project/codespell#using-a-config-file
-skip = '.git,.git-meta,.gitignore,.gitattributes,.*cache,.venv,.tox,.eggs,*.egg-info,__pycache__,*.svg,*.css,*.pdf,*.min.*,.npm,*/build/*'
+# *.pyi stubs below are auto-generated (scripts/generate_graphics_stubs.py) from checked docstrings
+skip = '.git,.git-meta,.gitignore,.gitattributes,.*cache,.venv,.tox,.eggs,*.egg-info,__pycache__,*.svg,*.css,*.pdf,*.min.*,.npm,*/build/*,_collections.pyi,_graphic_methods_mixin.pyi'
 check-hidden = true
 ignore-regex = '^\s*"image/\S+": ".*'
 # nd: n-dimensional (e.g. NDWidget, "nd array"); visibles: collection feature/kwarg name;
