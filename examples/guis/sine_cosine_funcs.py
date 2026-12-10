@@ -72,7 +72,7 @@ circle = figure["circle"].add_line(
 )
 
 # line to show the circle radius
-# use it to indicate the current position of the sine and cosine selctors (below)
+# use it to indicate the current position of the sine and cosine selectors (below)
 radius_data = np.array([[0, 0, 0], [*circle_data[0], 0]])
 circle_radius = figure["circle"].add_line(
     radius_data, thickness=6, colors="magenta"

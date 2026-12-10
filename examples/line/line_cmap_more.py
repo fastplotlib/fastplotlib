@@ -39,7 +39,7 @@ line2 = figure[0, 0].add_line(
     offset=(0, 4, 0),
 )
 
-# make a line and change the cmap afterward, here we are using the cosine instead fot the transform
+# make a line and change the cmap afterward, here we are using the cosine instead for the transform
 line3 = figure[0, 0].add_line(
     sine,
     thickness=10,

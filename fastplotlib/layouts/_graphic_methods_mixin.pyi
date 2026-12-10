@@ -687,7 +687,7 @@ class GraphicMethodsMixin:
             * "srgb": the data represents intensity, rgb, or rgba pixels in the sRGB space.
               sRGB is a standard color space designed for consistent representation of colors
               across devices like monitors. Most images store colors in this space.
-              The shader convers sRGB colors to physical in the shader before doing color computations.
+              The shader converts sRGB colors to physical in the shader before doing color computations.
 
             * "tex-srgb": the underlying texture will be of an sRGB format. This means the data
               is automatically converted to sRGB when it is sampled. This results in better glTF
@@ -950,7 +950,7 @@ class GraphicMethodsMixin:
             * "srgb": the data represents intensity, rgb, or rgba pixels in the sRGB space.
               sRGB is a standard color space designed for consistent representation of colors
               across devices like monitors. Most images store colors in this space.
-              The shader convers sRGB colors to physical in the shader before doing color computations.
+              The shader converts sRGB colors to physical in the shader before doing color computations.
 
             * "tex-srgb": the underlying texture will be of an sRGB format. This means the data
               is automatically converted to sRGB when it is sampled. This results in better glTF
@@ -1051,7 +1051,7 @@ class GraphicMethodsMixin:
             * "srgb": the data represents intensity, rgb, or rgba pixels in the sRGB space.
               sRGB is a standard color space designed for consistent representation of colors
               across devices like monitors. Most images store colors in this space.
-              The shader convers sRGB colors to physical in the shader before doing color computations.
+              The shader converts sRGB colors to physical in the shader before doing color computations.
 
             * "tex-srgb": the underlying texture will be of an sRGB format. This means the data
               is automatically converted to sRGB when it is sampled. This results in better glTF
