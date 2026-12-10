@@ -90,3 +90,10 @@ build-backend = "flit_core.buildapi"
 #     "B019",   # Use of `functools.lru_cache` or `functools.cache` on methods can lead to memory leaks
 #     "RUF012", # Mutable class attributes should be annotated with `typing.ClassVar`"
 # ]
+
+[tool.codespell]
+# Ref: https://github.com/codespell-project/codespell#using-a-config-file
+skip = '.git,.gitignore,.gitattributes,*.svg,*.css'
+check-hidden = true
+ignore-regex = '^\s*"image/\S+": ".*'
+# ignore-words-list = ''
