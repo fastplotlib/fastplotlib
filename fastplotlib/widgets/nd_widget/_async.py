@@ -2,7 +2,11 @@ import asyncio
 from concurrent.futures import Executor, Future, ThreadPoolExecutor
 from typing import Any, Callable, Coroutine
 
-from rendercanvas.utils.asyncs import Event, detect_current_call_soon_threadsafe
+from rendercanvas.utils.asyncs import (
+    Event,
+    detect_current_async_lib,
+    detect_current_call_soon_threadsafe,
+)
 
 
 async def wait_for_future(future: Future) -> Any:
@@ -17,6 +21,9 @@ async def wait_for_future(future: Future) -> Any:
     done-callback (which runs on the executor thread) hands control back to
     the event loop safely.
     """
+    # NOTE: rendercanvas >= 3 allows its Event only inside its own loop, and run_sync drives coroutines with asyncio
+    if detect_current_async_lib() == "asyncio":
+        return await asyncio.wrap_future(future)
     event = Event()
     call_soon_threadsafe = detect_current_call_soon_threadsafe()
     future.add_done_callback(lambda f: call_soon_threadsafe(event.set))
