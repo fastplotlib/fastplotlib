@@ -647,7 +647,7 @@ class PlotArea(GraphicMethodsMixin):
         if isinstance(graphic, ImageGraphic):
             self._sort_images_by_depth()
 
-        if isinstance(graphic, MeshGraphic):
+        if isinstance(graphic, MeshGraphic) and self._ambient_light is None:
             self._ambient_light = pygfx.AmbientLight()
             self._directional_light = pygfx.DirectionalLight()
 

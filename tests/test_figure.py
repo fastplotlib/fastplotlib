@@ -230,3 +230,38 @@ def test_subplot_names():
 
     with pytest.raises(ValueError):
         fpl.Figure(shape=(2, 3), names=["1", None, "3", "4", None, "6", "7"])
+
+
+def test_mesh_lights_per_subplot():
+    fig = fpl.Figure(shape=(1, 2), canvas="offscreen")
+    left, right = fig[0, 0], fig[0, 1]
+    positions = np.array([[0, 0, 0], [1, 0, 0], [0, 1, 0]], dtype=np.float32)
+    indices = np.array([[0, 1, 2]], dtype=np.int32)
+
+    def lights(subplot):
+        return {obj for obj in subplot.scene.iter() if isinstance(obj, pygfx.Light)}
+
+    custom = pygfx.AmbientLight()
+    left.scene.add(custom)
+    mesh = fpl.MeshGraphic(positions, indices)
+    left.add_graphic(mesh)
+    expected = {custom, left.ambient_light, left.directional_light}
+    assert lights(left) == expected
+    assert not lights(right)
+
+    left.add_graphic(fpl.MeshGraphic(positions, indices))
+    assert lights(left) == expected
+    right.add_graphic(fpl.MeshGraphic(positions, indices))
+    assert lights(right) == {right.ambient_light, right.directional_light}
+    assert lights(right).isdisjoint(expected)
+
+    left.remove_graphic(mesh)
+    assert lights(left) == expected
+    left.add_graphic(mesh)
+    assert lights(left) == expected
+    left.delete_graphic(mesh)
+    assert lights(left) == expected
+    left.clear()
+    assert lights(left) == expected
+    left.add_graphic(fpl.MeshGraphic(positions, indices))
+    assert lights(left) == expected
